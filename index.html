@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration API Documentation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Student Registration API</h1>
+    <p>REST API Documentation</p>
+</header>
+
+<section class="container">
+
+    <h2>Base URL</h2>
+    <pre>http://localhost:5137/api</pre>
+
+    <!-- CREATE STUDENT -->
+    <div class="endpoint">
+        <h3>POST /students</h3>
+        <p>Create a new student</p>
+
+        <h4>Request Body</h4>
+        <pre>{
+  "fullName": "Nimal Perera",
+  "address": "Colombo",
+  "dateOfBirth": "2000-05-20",
+  "gender": "Male",
+  "email": "nimal@gmail.com",
+  "telephone": "0712345678"
+}</pre>
+
+        <h4>Response</h4>
+        <pre>{
+  "message": "Student saved successfully",
+  "student": {
+    "id": 1,
+    "fullName": "Nimal Perera",
+    "address": "Colombo",
+    "dateOfBirth": "2000-05-20T00:00:00",
+    "gender": "Male",
+    "email": "nimal@gmail.com",
+    "telephone": "0712345678"
+  }
+}</pre>
+    </div>
+
+    <!-- GET ALL STUDENTS -->
+    <div class="endpoint">
+        <h3>GET /students</h3>
+        <p>Get all students</p>
+
+        <h4>Response</h4>
+        <pre>[
+  {
+    "id": 1,
+    "fullName": "Nimal Perera",
+    "address": "Colombo",
+    "dateOfBirth": "2000-05-20T00:00:00",
+    "gender": "Male",
+    "email": "nimal@gmail.com",
+    "telephone": "0712345678"
+  }
+]</pre>
+    </div>
+
+    <!-- GET BY PHONE -->
+    <div class="endpoint">
+        <h3>GET /students/phone/{phoneNumber}</h3>
+        <p>Get student by phone number</p>
+
+        <h4>Example</h4>
+        <pre>/students/phone/0712345678</pre>
+
+        <h4>Response</h4>
+        <pre>{
+  "id": 1,
+  "fullName": "Nimal Perera",
+  "address": "Colombo",
+  "dateOfBirth": "2000-05-20T00:00:00",
+  "gender": "Male",
+  "email": "nimal@gmail.com",
+  "telephone": "0712345678"
+}</pre>
+    </div>
+
+    <!-- UPDATE -->
+    <div class="endpoint">
+        <h3>PUT /students/{id}</h3>
+        <p>Update student details</p>
+
+        <h4>Request Body</h4>
+        <pre>{
+  "fullName": "Nimal Perera",
+  "address": "Galle",
+  "dateOfBirth": "2000-05-20",
+  "gender": "Male",
+  "email": "nimal@gmail.com",
+  "telephone": "0712345678"
+}</pre>
+
+        <h4>Response</h4>
+        <pre>{
+  "message": "Student updated successfully",
+  "student": {
+    "id": 1,
+    "fullName": "Nimal Perera",
+    "address": "Galle"
+  }
+}</pre>
+    </div>
+
+    <!-- DELETE -->
+    <div class="endpoint">
+        <h3>DELETE /students/{id}</h3>
+        <p>Delete a student</p>
+
+        <h4>Response</h4>
+        <pre>{
+  "message": "Student deleted successfully"
+}</pre>
+    </div>
+
+</section>
+
+<footer>
+    <p>Student Registration API © 2025</p>
+</footer>
+
+</body>
+</html>
